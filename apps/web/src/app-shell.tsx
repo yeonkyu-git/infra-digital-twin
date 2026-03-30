@@ -1,26 +1,79 @@
-import type { DigitalTwinEntity } from "@infra/domain";
-import { InspectorPanel } from "./features/inspector";
-import { LayerToolbar } from "./features/layers";
-import { PalettePanel, defaultPaletteItems } from "./features/palette";
+import { useState } from "react";
+import { requestAiCopilot, requestAiReview, validateCanvasDocument, type AiCopilotResponse, type AiReviewResponse } from "./lib/api";
+import { ProjectProfilePanel } from "./features/project-profile";
+import { AiCopilotPanel } from "./features/ai";
+import { RiskPanel, type ValidationIssue } from "./features/risks";
+import { TopologyCanvas } from "./features/canvas/topology-canvas";
+import { useCanvasStore } from "./store/canvas-store";
 
-const sampleSelectedEntity: DigitalTwinEntity = {
-  id: "cluster-01",
-  type: "VMwareCluster",
-  name: "SimpliVity Cluster",
-  attributes: {
-    policy: "HA enabled",
-    datastore: "Primary datastore"
-  }
-};
+function buildTopologySummary() {
+  const snapshot = useCanvasStore.getState().snapshot();
 
-const sampleRelationships = [
-  { id: "rel-1", type: "contains", from: "zone-production", to: "cluster-01" },
-  { id: "rel-2", type: "uses", from: "cluster-01", to: "datastore-01" }
-];
+  const nodeSummary = snapshot.nodes.length > 0
+    ? snapshot.nodes.map((node) => `${node.type}:${node.name}`).join(", ")
+    : "empty canvas";
 
-const sampleLayers = ["physical", "virtual", "backup"] as const;
+  return [
+    `canvas=${snapshot.id}`,
+    `nodes=${snapshot.nodes.length}`,
+    `edges=${snapshot.edges.length}`,
+    `layers=${snapshot.activeLayers.join("/")}`,
+    `topology=${nodeSummary}`
+  ].join(" | ");
+}
 
 export function AppShell() {
+  const projectProfile = useCanvasStore((state) => state.projectProfile);
+  const updateProjectProfile = useCanvasStore((state) => state.updateProjectProfile);
+  const canvasId = useCanvasStore((state) => state.id);
+
+  const [copilotResult, setCopilotResult] = useState<AiCopilotResponse | null>(null);
+  const [copilotLoading, setCopilotLoading] = useState(false);
+  const [copilotError, setCopilotError] = useState<string | null>(null);
+  const [reviewResult, setReviewResult] = useState<AiReviewResponse | null>(null);
+  const [reviewLoading, setReviewLoading] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
+  const [validationIssues, setValidationIssues] = useState<ValidationIssue[]>([]);
+
+  async function handleRequestSuggestions() {
+    setCopilotLoading(true);
+    setCopilotError(null);
+
+    try {
+      const response = await requestAiCopilot({
+        projectProfile,
+        topologySummary: buildTopologySummary()
+      });
+      setCopilotResult(response);
+    } catch (error) {
+      setCopilotError(error instanceof Error ? error.message : "Unable to load suggestions");
+    } finally {
+      setCopilotLoading(false);
+    }
+  }
+
+  async function handleRequestReview() {
+    setReviewLoading(true);
+    setReviewError(null);
+
+    try {
+      const [validation, response] = await Promise.all([
+        validateCanvasDocument(canvasId),
+        requestAiReview({
+          projectProfile,
+          topologySummary: buildTopologySummary()
+        })
+      ]);
+
+      setValidationIssues(validation.issues as ValidationIssue[]);
+      setReviewResult(response);
+    } catch (error) {
+      setReviewError(error instanceof Error ? error.message : "Unable to load review");
+    } finally {
+      setReviewLoading(false);
+    }
+  }
+
   return (
     <div className="shell">
       <header className="shell__header">
@@ -34,49 +87,28 @@ export function AppShell() {
         </div>
       </header>
 
-      <main className="shell__body">
-        <aside className="panel panel--palette">
-          <div className="panel__header">
-            <h2>Palette</h2>
-            <span>Objects</span>
-          </div>
-          <PalettePanel items={defaultPaletteItems} />
-        </aside>
+      <div className="shell__canvas">
+        <TopologyCanvas />
+      </div>
 
-        <section className="canvas-panel">
-          <div className="panel__header">
-            <div>
-              <h2>Topology Canvas</h2>
-              <span>Production View</span>
-            </div>
-            <LayerToolbar activeLayers={[...sampleLayers]} />
-          </div>
-          <div className="canvas-stage">
-            <div className="canvas-zone">
-              <span className="canvas-zone__label">Production</span>
-              <div className="canvas-node canvas-node--platform">SimpliVity Cluster</div>
-              <div className="canvas-node canvas-node--server">ESXi Host A</div>
-              <div className="canvas-node canvas-node--server">ESXi Host B</div>
-              <svg className="canvas-links" viewBox="0 0 600 320" aria-hidden="true">
-                <path d="M220 95 C280 95, 320 150, 380 150" />
-                <path d="M220 95 C280 95, 320 220, 380 220" />
-              </svg>
-            </div>
-          </div>
-        </section>
-
-        <aside className="panel panel--inspector">
-          <div className="panel__header">
-            <h2>Inspector</h2>
-            <span>Context</span>
-          </div>
-          <InspectorPanel
-            selectedEntity={sampleSelectedEntity}
-            relationships={sampleRelationships}
-            activeLayers={[...sampleLayers]}
-          />
-        </aside>
-      </main>
+      <section className="shell__deck">
+        <ProjectProfilePanel profile={projectProfile} onChange={updateProjectProfile} />
+        <AiCopilotPanel
+          projectProfile={projectProfile}
+          topologySummary={buildTopologySummary()}
+          result={copilotResult}
+          loading={copilotLoading}
+          error={copilotError}
+          onRequestSuggestions={() => void handleRequestSuggestions()}
+        />
+        <RiskPanel
+          validationIssues={validationIssues}
+          reviewResult={reviewResult}
+          loading={reviewLoading}
+          error={reviewError}
+          onRequestReview={() => void handleRequestReview()}
+        />
+      </section>
     </div>
   );
 }
