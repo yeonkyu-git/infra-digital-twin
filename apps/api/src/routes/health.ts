@@ -1,3 +1,3 @@
-export function healthRoutes(app: { get(path: string, handler: () => Promise<{ ok: true }>): void }) {
+export function healthRoutes(app) {
   app.get("/health", async () => ({ ok: true }));
 }

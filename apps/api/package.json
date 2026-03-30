@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node ./scripts/run-test.mjs"
+    "test": "node ./scripts/test.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.3.0",

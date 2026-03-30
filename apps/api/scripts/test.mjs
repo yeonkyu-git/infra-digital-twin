@@ -3,9 +3,7 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 function findByBasename(rootDir, basename) {
-  const entries = readdirSync(rootDir, { withFileTypes: true });
-
-  for (const entry of entries) {
+  for (const entry of readdirSync(rootDir, { withFileTypes: true })) {
     const fullPath = join(rootDir, entry.name);
     if (entry.isDirectory()) {
       const nested = findByBasename(fullPath, basename);
@@ -30,7 +28,7 @@ const testFiles = args.map((arg) => {
     return absolute;
   }
 
-  const found = findByBasename(process.cwd(), arg);
+  const found = findByBasename(resolve("src"), arg);
   if (found) {
     return found;
   }
