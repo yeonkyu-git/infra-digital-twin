@@ -10,6 +10,6 @@ Monorepo bootstrap for the infrastructure digital twin MVP.
 ## Setup
 
 ```bash
-pnpm install
-pnpm test
+corepack pnpm install
+corepack pnpm test
 ```
