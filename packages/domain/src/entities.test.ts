@@ -1,17 +1,16 @@
-import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, expect, it } from "vitest";
 import { createPhysicalServer, createZone } from "./factories.ts";
 
 describe("domain factories", () => {
   it("creates a zone entity with logical-purpose metadata", () => {
     const zone = createZone({ name: "Production" });
-    assert.equal(zone.type, "Zone");
-    assert.equal(zone.attributes.purpose, "Production");
+    expect(zone.type).toBe("Zone");
+    expect(zone.attributes.purpose).toBe("Production");
   });
 
   it("creates an ESXi-capable physical server", () => {
     const server = createPhysicalServer({ name: "esx-01", os: "ESXi" });
-    assert.equal(server.type, "PhysicalServer");
-    assert.equal(server.attributes.os, "ESXi");
+    expect(server.type).toBe("PhysicalServer");
+    expect(server.attributes.os).toBe("ESXi");
   });
 });
