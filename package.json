@@ -3,6 +3,6 @@
   "private": true,
   "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "test": "node -e \"const fs=require('fs');const path=require('path');const roots=['apps','packages'];const hasWorkspace=roots.some((root)=>fs.existsSync(root)&&fs.readdirSync(root).some((entry)=>fs.existsSync(path.join(root,entry,'package.json'))));if(!hasWorkspace) process.exit(1)\" && corepack pnpm -r test"
+    "test": "node scripts/preflight-workspace.js && corepack pnpm -r test"
   }
 }
