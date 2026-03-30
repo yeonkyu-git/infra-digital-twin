@@ -1,0 +1,8 @@
+{
+  "name": "infra-digital-twin",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "test": "corepack pnpm --filter @infra/domain --fail-if-no-match test && corepack pnpm --filter @infra/api --fail-if-no-match test && corepack pnpm --filter @infra/web --fail-if-no-match test"
+  }
+}
