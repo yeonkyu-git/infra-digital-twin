@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 import { aiReviewRequestSchema, entitySchema, projectProfileSchema, relationshipSchema } from "./schemas.ts";
 
 describe("domain schemas", () => {
@@ -12,7 +13,7 @@ describe("domain schemas", () => {
       }
     });
 
-    expect(result.success).toBe(true);
+    assert.equal(result.success, true);
   });
 
   it("rejects unknown entity types", () => {
@@ -23,7 +24,7 @@ describe("domain schemas", () => {
       attributes: {}
     });
 
-    expect(result.success).toBe(false);
+    assert.equal(result.success, false);
   });
 
   it("accepts a relationship", () => {
@@ -33,7 +34,7 @@ describe("domain schemas", () => {
       type: "belongsTo"
     });
 
-    expect(result.success).toBe(true);
+    assert.equal(result.success, true);
   });
 
   it("accepts a project profile", () => {
@@ -45,7 +46,7 @@ describe("domain schemas", () => {
       costSensitivity: "medium"
     });
 
-    expect(result.success).toBe(true);
+    assert.equal(result.success, true);
   });
 
   it("accepts an ai review request", () => {
@@ -60,6 +61,6 @@ describe("domain schemas", () => {
       topologySummary: "Cluster A has one uplink"
     });
 
-    expect(result.success).toBe(true);
+    assert.equal(result.success, true);
   });
 });
