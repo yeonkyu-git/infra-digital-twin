@@ -109,4 +109,49 @@ describe("ai routes", () => {
     }
   });
 
+  it("returns validation errors for malformed requests", async () => {
+    const app = buildApp();
+
+    try {
+      const response = await app.inject({
+        method: "POST",
+        url: "/api/ai/review",
+        payload: {
+          projectProfile: {
+            environmentType: "production"
+          },
+          topologySummary: ""
+        }
+      });
+
+      assert.equal(response.statusCode, 400);
+      assert.deepEqual(response.json(), {
+        error: "Invalid AI request",
+        issues: [
+          {
+            path: "projectProfile.availability",
+            message: "Expected a non-empty string"
+          },
+          {
+            path: "projectProfile.drRequirement",
+            message: "Expected a non-empty string"
+          },
+          {
+            path: "projectProfile.backupExpectation",
+            message: "Expected a non-empty string"
+          },
+          {
+            path: "projectProfile.costSensitivity",
+            message: "Expected a non-empty string"
+          },
+          {
+            path: "topologySummary",
+            message: "Expected a non-empty string"
+          }
+        ]
+      });
+    } finally {
+      await app.close();
+    }
+  });
 });
