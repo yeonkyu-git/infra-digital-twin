@@ -1,0 +1,13 @@
+{
+  "name": "@infra/domain",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types ./scripts/run-tests.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "zod": "^4.1.12"
+  }
+}
