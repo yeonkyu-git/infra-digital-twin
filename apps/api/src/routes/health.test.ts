@@ -1,5 +1,4 @@
-import { describe, it } from "node:test";
-import assert from "node:assert/strict";
+import { describe, expect, it } from "vitest";
 import { buildApp } from "../app.ts";
 
 describe("health route", () => {
@@ -7,8 +6,8 @@ describe("health route", () => {
     const app = buildApp();
     try {
       const response = await app.inject({ method: "GET", url: "/health" });
-      assert.equal(response.statusCode, 200);
-      assert.deepEqual(response.json(), { ok: true });
+      expect(response.statusCode).toBe(200);
+      expect(response.json()).toEqual({ ok: true });
     } finally {
       await app.close();
     }
