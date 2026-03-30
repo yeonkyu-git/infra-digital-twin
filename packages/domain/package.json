@@ -2,6 +2,7 @@
   "name": "@infra/domain",
   "private": true,
   "type": "module",
+  "main": "./src/index.ts",
   "scripts": {
     "test": "node ./node_modules/vitest/vitest.mjs run"
   },
