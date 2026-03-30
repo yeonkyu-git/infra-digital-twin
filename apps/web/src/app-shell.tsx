@@ -1,3 +1,25 @@
+import type { DigitalTwinEntity } from "@infra/domain";
+import { InspectorPanel } from "./features/inspector";
+import { LayerToolbar } from "./features/layers";
+import { PalettePanel, defaultPaletteItems } from "./features/palette";
+
+const sampleSelectedEntity: DigitalTwinEntity = {
+  id: "cluster-01",
+  type: "VMwareCluster",
+  name: "SimpliVity Cluster",
+  attributes: {
+    policy: "HA enabled",
+    datastore: "Primary datastore"
+  }
+};
+
+const sampleRelationships = [
+  { id: "rel-1", type: "contains", from: "zone-production", to: "cluster-01" },
+  { id: "rel-2", type: "uses", from: "cluster-01", to: "datastore-01" }
+];
+
+const sampleLayers = ["physical", "virtual", "backup"] as const;
+
 export function AppShell() {
   return (
     <div className="shell">
@@ -18,18 +40,16 @@ export function AppShell() {
             <h2>Palette</h2>
             <span>Objects</span>
           </div>
-          <div className="palette-grid">
-            <button className="palette-card">Zone</button>
-            <button className="palette-card">Platform</button>
-            <button className="palette-card">Server</button>
-            <button className="palette-card">Switch</button>
-          </div>
+          <PalettePanel items={defaultPaletteItems} />
         </aside>
 
         <section className="canvas-panel">
           <div className="panel__header">
-            <h2>Topology Canvas</h2>
-            <span>Production View</span>
+            <div>
+              <h2>Topology Canvas</h2>
+              <span>Production View</span>
+            </div>
+            <LayerToolbar activeLayers={[...sampleLayers]} />
           </div>
           <div className="canvas-stage">
             <div className="canvas-zone">
@@ -50,17 +70,11 @@ export function AppShell() {
             <h2>Inspector</h2>
             <span>Context</span>
           </div>
-          <div className="inspector-card">
-            <h3>Selected Node</h3>
-            <p>SimpliVity Cluster</p>
-          </div>
-          <div className="inspector-card">
-            <h3>Signals</h3>
-            <ul>
-              <li>Uplink redundancy review pending</li>
-              <li>Backup policy not attached</li>
-            </ul>
-          </div>
+          <InspectorPanel
+            selectedEntity={sampleSelectedEntity}
+            relationships={sampleRelationships}
+            activeLayers={[...sampleLayers]}
+          />
         </aside>
       </main>
     </div>
