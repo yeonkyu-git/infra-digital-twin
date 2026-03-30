@@ -4,11 +4,11 @@
   "type": "module",
   "main": "./src/index.ts",
   "scripts": {
-    "test": "node ./node_modules/vitest/vitest.mjs run"
+    "test": "node ./node_modules/tsx/dist/cli.mjs --test src/entities.test.ts src/schemas.test.ts"
   },
   "devDependencies": {
+    "tsx": "^4.20.6",
     "typescript": "^5.9.2",
-    "vitest": "^3.2.4",
     "zod": "^4.3.6"
   }
 }

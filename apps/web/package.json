@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node ./node_modules/tsx/dist/cli.mjs --test src/App.test.tsx src/store/canvas-store.test.tsx src/features/canvas/topology-canvas.test.tsx src/features/inspector/inspector-panel.test.tsx src/features/palette/palette-panel.test.tsx src/features/layers/layer-toolbar.test.tsx src/features/project-profile/project-profile-panel.test.tsx src/features/ai/copilot-panel.test.tsx src/features/risks/risk-panel.test.tsx src/lib/api.test.ts"
+    "test": "node ./node_modules/tsx/dist/cli.mjs --test src/App.test.tsx src/app-shell.test.tsx src/store/canvas-store.test.tsx src/features/canvas/topology-canvas.test.tsx src/features/inspector/inspector-panel.test.tsx src/features/palette/palette-panel.test.tsx src/features/layers/layer-toolbar.test.tsx src/features/project-profile/project-profile-panel.test.tsx src/features/ai/copilot-panel.test.tsx src/features/risks/risk-panel.test.tsx src/lib/api.test.ts"
   },
   "dependencies": {
     "react": "^18.3.1",
