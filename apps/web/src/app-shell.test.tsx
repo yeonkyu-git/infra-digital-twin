@@ -4,11 +4,11 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AppShell } from "./app-shell";
 
-test("shows canvas, profile, copilot, and risk panels together", () => {
+test("shows the studio shell regions", () => {
   const markup = renderToStaticMarkup(<AppShell />);
 
-  assert.match(markup, /Topology Canvas/);
-  assert.match(markup, /Project Profile/);
-  assert.match(markup, /AI Copilot/);
-  assert.match(markup, /Risk Review/);
+  assert.match(markup, /data-testid="studio-topbar"/);
+  assert.match(markup, /data-testid="studio-object-rail"/);
+  assert.match(markup, /data-testid="studio-canvas-region"/);
+  assert.match(markup, /data-testid="studio-inspector-region"/);
 });

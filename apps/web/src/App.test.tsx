@@ -3,13 +3,11 @@ import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import App from "./App";
 
-test("renders the topology workspace shell", () => {
+test("renders the studio shell regions", () => {
   const markup = renderToStaticMarkup(<App />);
 
-  assert.match(markup, /Infra Digital Twin/);
-  assert.match(markup, /Topology Canvas/);
-  assert.match(markup, /Design Workspace/);
-  assert.match(markup, /Project Profile/);
-  assert.match(markup, /AI Copilot/);
-  assert.match(markup, /Risk Review/);
+  assert.match(markup, /data-testid="studio-topbar"/);
+  assert.match(markup, /data-testid="studio-object-rail"/);
+  assert.match(markup, /data-testid="studio-canvas-region"/);
+  assert.match(markup, /data-testid="studio-inspector-region"/);
 });
