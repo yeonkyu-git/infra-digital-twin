@@ -1,0 +1,23 @@
+{
+  "name": "@infra/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node ./node_modules/tsx/dist/cli.mjs --test src/App.test.tsx src/app-shell.test.tsx src/store/canvas-store.test.tsx src/features/canvas/topology-canvas.test.tsx src/features/inspector/inspector-panel.test.tsx src/features/palette/palette-panel.test.tsx src/features/layers/layer-toolbar.test.tsx src/features/project-profile/project-profile-panel.test.tsx src/features/ai/copilot-panel.test.tsx src/features/risks/risk-panel.test.tsx src/lib/api.test.ts"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^5.0.4",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.2",
+    "vite": "^6.1.0"
+  }
+}
