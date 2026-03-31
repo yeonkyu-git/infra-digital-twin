@@ -28,6 +28,11 @@ export interface SelectedServerContext {
   attributes: Record<string, unknown>;
 }
 
+export interface PaletteNavigatorState {
+  selectedServer?: SelectedServerContext | null;
+  path: string[];
+}
+
 const esxiLeafItem: PaletteItem = {
   type: "PhysicalServer",
   title: "ESXi",
@@ -205,4 +210,63 @@ export function isSelectedEsxiServer(selectedServer: SelectedServerContext | nul
 
 export function getPaletteRoots(selectedServer: SelectedServerContext | null | undefined): PaletteCatalogNode[] {
   return isSelectedEsxiServer(selectedServer) ? ESXI_CONTEXTUAL_ROOTS : GLOBAL_PALETTE_ROOTS;
+}
+
+export function createPaletteNavigatorState(
+  selectedServer?: SelectedServerContext | null
+): PaletteNavigatorState {
+  return {
+    selectedServer,
+    path: []
+  };
+}
+
+export function getPaletteCurrentNodes(state: PaletteNavigatorState): PaletteCatalogNode[] {
+  let nodes = getPaletteRoots(state.selectedServer);
+
+  for (const label of state.path) {
+    const nextNode = nodes.find((node) => node.label === label);
+    if (!nextNode?.children?.length) {
+      return [];
+    }
+
+    nodes = nextNode.children;
+  }
+
+  return nodes;
+}
+
+export function getPaletteCurrentLevel(state: PaletteNavigatorState): PaletteFlowLevel {
+  return getPaletteCurrentNodes(state)[0]?.level ?? "대분류";
+}
+
+export function canGoBackPaletteState(state: PaletteNavigatorState): boolean {
+  return state.path.length > 0;
+}
+
+export function advancePaletteNavigatorState(
+  state: PaletteNavigatorState,
+  label: string
+): PaletteNavigatorState {
+  const currentNode = getPaletteCurrentNodes(state).find((node) => node.label === label);
+
+  if (!currentNode?.children?.length) {
+    return state;
+  }
+
+  return {
+    ...state,
+    path: [...state.path, label]
+  };
+}
+
+export function goBackPaletteNavigatorState(state: PaletteNavigatorState): PaletteNavigatorState {
+  if (state.path.length === 0) {
+    return state;
+  }
+
+  return {
+    ...state,
+    path: state.path.slice(0, -1)
+  };
 }
