@@ -29,29 +29,29 @@ export function AiCopilotPanel({
   onRequestSuggestions
 }: AiCopilotPanelProps) {
   return (
-    <section className="feature-panel feature-panel--ai">
+    <section className="feature-panel feature-panel--ai feature-panel--secondary">
       <div className="feature-panel__header">
         <div>
           <p className="feature-panel__eyebrow">AI</p>
-          <h2>AI Copilot</h2>
+          <h2>AI 권고</h2>
         </div>
         <button type="button" className="feature-panel__button" onClick={onRequestSuggestions} disabled={loading}>
-          {loading ? "Working..." : "Generate suggestions"}
+          {loading ? "생성 중..." : "권고 생성"}
         </button>
       </div>
 
       <p className="feature-panel__lead">
-        The copilot reads the project profile and the current topology summary before suggesting next moves.
+        프로젝트 프로필과 현재 토폴로지 요약을 함께 읽고 다음 조치안을 제안합니다.
       </p>
 
       <div className="ai-profile">
-        <ProfileTag label="Availability" value={projectProfile.availability} />
+        <ProfileTag label="가용성" value={projectProfile.availability} />
         <ProfileTag label="DR" value={projectProfile.drRequirement} />
-        <ProfileTag label="Backup" value={projectProfile.backupExpectation} />
+        <ProfileTag label="백업" value={projectProfile.backupExpectation} />
       </div>
 
       <div className="feature-panel__summary">
-        <h3>Topology summary</h3>
+        <h3>토폴로지 요약</h3>
         <p>{topologySummary}</p>
       </div>
 
@@ -61,7 +61,7 @@ export function AiCopilotPanel({
         {result ? (
           <>
             <div className="feature-panel__summary">
-              <h3>Copilot summary</h3>
+              <h3>권고 요약</h3>
               <p>{result.summary}</p>
             </div>
             <div className="feature-panel__list">
@@ -74,7 +74,7 @@ export function AiCopilotPanel({
             </div>
           </>
         ) : (
-          <p className="feature-panel__empty">No suggestions generated yet.</p>
+          <p className="feature-panel__empty">아직 생성된 권고가 없습니다.</p>
         )}
       </div>
     </section>

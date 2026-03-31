@@ -29,8 +29,8 @@ test("renders design suggestions returned by the api", () => {
     />
   );
 
-  assert.match(markup, /AI Copilot/);
-  assert.match(markup, /Generate suggestions/);
+  assert.match(markup, /AI 권고/);
+  assert.match(markup, /권고 생성/);
   assert.match(markup, /Create a cluster/);
   assert.match(markup, /Two ESXi hosts are present/);
 });

@@ -14,9 +14,9 @@ test("shows the studio shell regions", () => {
   assert.match(markup, /data-testid="studio-object-rail"/);
   assert.match(markup, /data-testid="studio-canvas-region"/);
   assert.match(markup, /data-testid="studio-inspector-region"/);
-  assert.match(markup, /설계 캔버스/);
-  assert.match(markup, /오브젝트를 배치해 구성을 시작하세요\./);
-  assert.match(markup, /저장/);
-  assert.match(markup, /불러오기/);
-  assert.match(markup, /검증/);
+  assert.match(markup, /상세 정보/);
+  assert.match(markup, /선택한 오브젝트가 없습니다\./);
+  assert.match(markup, /프로젝트 프로필/);
+  assert.match(markup, /AI 권고/);
+  assert.match(markup, /리스크 검토/);
 });

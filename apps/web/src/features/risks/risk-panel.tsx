@@ -43,6 +43,17 @@ function SeverityColumn({
   );
 }
 
+function severityLabel(severity: ValidationIssue["severity"]) {
+  switch (severity) {
+    case "critical":
+      return "치명적";
+    case "warning":
+      return "주의";
+    default:
+      return "정보";
+  }
+}
+
 export function RiskPanel({
   validationIssues,
   reviewResult,
@@ -57,26 +68,26 @@ export function RiskPanel({
   const reviewCritical = reviewResult?.risks.filter((risk) => risk.severity === "critical") ?? [];
 
   return (
-    <section className="feature-panel feature-panel--risk">
+    <section className="feature-panel feature-panel--risk feature-panel--secondary">
       <div className="feature-panel__header">
         <div>
-          <p className="feature-panel__eyebrow">Risk</p>
-          <h2>Risk Review</h2>
+          <p className="feature-panel__eyebrow">리스크</p>
+          <h2>리스크 검토</h2>
         </div>
         <button type="button" className="feature-panel__button" onClick={onRequestReview} disabled={loading}>
-          {loading ? "Reviewing..." : "Run AI review"}
+          {loading ? "검토 중..." : "AI 검토"}
         </button>
       </div>
 
       <p className="feature-panel__lead">
-        Deterministic validation and AI review stay separate, so design issues and interpreted risks remain readable.
+        규칙 기반 검증과 AI 검토를 분리해 설계 이슈와 해석된 리스크를 함께 읽을 수 있습니다.
       </p>
 
       {error ? <p className="feature-panel__error">{error}</p> : null}
 
       <div className="risk-grid">
         <SeverityColumn
-          title={`Critical (${validationCritical.length})`}
+          title={`${severityLabel("critical")} (${validationCritical.length})`}
           items={validationCritical.map((issue) => ({
             title: issue.code,
             message: issue.message,
@@ -84,7 +95,7 @@ export function RiskPanel({
           }))}
         />
         <SeverityColumn
-          title={`Warning (${validationWarnings.length})`}
+          title={`${severityLabel("warning")} (${validationWarnings.length})`}
           items={validationWarnings.map((issue) => ({
             title: issue.code,
             message: issue.message,
@@ -95,7 +106,7 @@ export function RiskPanel({
 
       {validationInfo.length > 0 ? (
         <div className="feature-panel__summary">
-          <h3>Info</h3>
+          <h3>정보</h3>
           <div className="feature-panel__list">
             {validationInfo.map((issue) => (
               <article key={issue.code} className="feature-panel__item">
@@ -108,14 +119,14 @@ export function RiskPanel({
       ) : null}
 
       <div className="feature-panel__summary">
-        <h3>AI review</h3>
-        {reviewResult ? <p>{reviewResult.summary}</p> : <p className="feature-panel__empty">No AI review generated yet.</p>}
+        <h3>AI 검토</h3>
+        {reviewResult ? <p>{reviewResult.summary}</p> : <p className="feature-panel__empty">아직 생성된 AI 검토가 없습니다.</p>}
       </div>
 
       {reviewResult ? (
         <div className="risk-grid">
           <SeverityColumn
-            title={`Critical (${reviewCritical.length})`}
+            title={`${severityLabel("critical")} (${reviewCritical.length})`}
             items={reviewCritical.map((risk) => ({
               title: risk.title,
               message: risk.rationale,
@@ -123,7 +134,7 @@ export function RiskPanel({
             }))}
           />
           <SeverityColumn
-            title={`Warning (${reviewWarnings.length})`}
+            title={`${severityLabel("warning")} (${reviewWarnings.length})`}
             items={reviewWarnings.map((risk) => ({
               title: risk.title,
               message: risk.rationale,
@@ -135,7 +146,7 @@ export function RiskPanel({
 
       {reviewResult && reviewResult.suggestions.length > 0 ? (
         <div className="feature-panel__summary">
-          <h3>Suggestions</h3>
+          <h3>권고</h3>
           <div className="feature-panel__list">
             {reviewResult.suggestions.map((suggestion) => (
               <article key={suggestion.title} className="feature-panel__item">

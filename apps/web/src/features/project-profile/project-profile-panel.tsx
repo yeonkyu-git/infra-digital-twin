@@ -41,25 +41,25 @@ function ProfileField({
 
 export function ProjectProfilePanel({ profile, onChange }: ProjectProfilePanelProps) {
   return (
-    <section className="feature-panel feature-panel--profile">
+    <section className="feature-panel feature-panel--profile feature-panel--secondary">
       <div className="feature-panel__header">
         <div>
-          <p className="feature-panel__eyebrow">Context</p>
-          <h2>Project Profile</h2>
+          <p className="feature-panel__eyebrow">컨텍스트</p>
+          <h2>프로젝트 프로필</h2>
         </div>
-        <span className="feature-panel__badge">Design inputs</span>
+        <span className="feature-panel__badge">검토 기준</span>
       </div>
 
       <p className="feature-panel__lead">
-        Set the operating assumptions before the copilot and risk review interpret the topology.
+        AI 권고와 리스크 검토가 토폴로지를 해석하기 전에 운영 조건을 먼저 정리합니다.
       </p>
 
       <div className="profile-grid">
-        <ProfileField label="Environment Type" field="environmentType" value={profile.environmentType} onChange={onChange} />
-        <ProfileField label="Availability Target" field="availability" value={profile.availability} onChange={onChange} />
-        <ProfileField label="DR Requirement" field="drRequirement" value={profile.drRequirement} onChange={onChange} />
-        <ProfileField label="Backup Expectation" field="backupExpectation" value={profile.backupExpectation} onChange={onChange} />
-        <ProfileField label="Cost Sensitivity" field="costSensitivity" value={profile.costSensitivity} onChange={onChange} />
+        <ProfileField label="운영 환경" field="environmentType" value={profile.environmentType} onChange={onChange} />
+        <ProfileField label="가용성 목표" field="availability" value={profile.availability} onChange={onChange} />
+        <ProfileField label="DR 요구사항" field="drRequirement" value={profile.drRequirement} onChange={onChange} />
+        <ProfileField label="백업 주기" field="backupExpectation" value={profile.backupExpectation} onChange={onChange} />
+        <ProfileField label="비용 민감도" field="costSensitivity" value={profile.costSensitivity} onChange={onChange} />
       </div>
     </section>
   );

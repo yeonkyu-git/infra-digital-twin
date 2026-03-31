@@ -4,7 +4,15 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { InspectorPanel } from "./inspector-panel";
 
-test("renders the selected entity, relationships, and active layer badges", () => {
+test("renders a compact empty state when nothing is selected", () => {
+  const markup = renderToStaticMarkup(<InspectorPanel selectedEntity={null} activeLayers={["physical"]} />);
+
+  assert.match(markup, /상세 정보/);
+  assert.match(markup, /선택한 오브젝트가 없습니다\./);
+  assert.doesNotMatch(markup, /inspector-section__/);
+});
+
+test("renders korean detail sections for the selected entity", () => {
   const markup = renderToStaticMarkup(
     <InspectorPanel
       selectedEntity={{
@@ -26,7 +34,12 @@ test("renders the selected entity, relationships, and active layer badges", () =
 
   assert.match(markup, /esx-01/);
   assert.match(markup, /PhysicalServer/);
-  assert.match(markup, /OS/);
+  assert.match(markup, /기본 정보/);
+  assert.match(markup, /속성/);
+  assert.match(markup, /연결 관계/);
+  assert.match(markup, /리스크 검토/);
+  assert.match(markup, /AI 권고/);
+  assert.match(markup, /운영 체제/);
   assert.match(markup, /ESXi/);
   assert.match(markup, /contains/);
   assert.match(markup, /connectsTo/);

@@ -18,12 +18,12 @@ test("renders project profile inputs with the current values", () => {
     />
   );
 
-  assert.match(markup, /Project Profile/);
-  assert.match(markup, /Environment Type/);
+  assert.match(markup, /프로젝트 프로필/);
+  assert.match(markup, /운영 환경/);
   assert.match(markup, /value="production"/);
-  assert.match(markup, /Availability Target/);
+  assert.match(markup, /가용성 목표/);
   assert.match(markup, /value="high"/);
-  assert.match(markup, /DR Requirement/);
-  assert.match(markup, /Backup Expectation/);
-  assert.match(markup, /Cost Sensitivity/);
+  assert.match(markup, /DR 요구사항/);
+  assert.match(markup, /백업 주기/);
+  assert.match(markup, /비용 민감도/);
 });

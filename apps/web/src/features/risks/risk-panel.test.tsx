@@ -43,9 +43,10 @@ test("renders deterministic issues and AI review findings by severity", () => {
     />
   );
 
-  assert.match(markup, /Risk Review/);
-  assert.match(markup, /Critical/);
-  assert.match(markup, /Warning/);
+  assert.match(markup, /리스크 검토/);
+  assert.match(markup, /AI 검토/);
+  assert.match(markup, /치명적/);
+  assert.match(markup, /주의/);
   assert.match(markup, /NO_BACKUP_POLICY/);
   assert.match(markup, /Single uplink path/);
   assert.match(markup, /Add datastore redundancy/);
