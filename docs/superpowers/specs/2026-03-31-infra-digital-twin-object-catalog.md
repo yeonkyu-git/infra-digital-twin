@@ -7,7 +7,7 @@ This spec defines the next-phase object catalog for the infrastructure digital t
 The clarified requirements for this phase are:
 
 - hierarchical object catalog
-- ESXi as a container for virtualization design
+- ESXi as a `PhysicalServer` leaf with role/OS metadata
 - deeper infrastructure taxonomy across server, network, storage, cable, and related objects
 - SQLite as the local database for now
 - explicit object schemas per type and subtype
@@ -36,7 +36,7 @@ The clarified requirements for this phase are:
 1. Every canvas object must map to a typed entity.
 2. Type and subtype must be explicit, not inferred from labels.
 3. Parent-child containment is separate from semantic relationships.
-4. ESXi is modeled as a container for virtualization design, not as a flat server flag.
+4. ESXi is modeled as a `PhysicalServer` leaf with role/OS metadata, not as a standalone entity type.
 5. The initial persistence layer should be simple enough for local development but portable to PostgreSQL later.
 
 ## Hierarchical Object Catalog
@@ -103,7 +103,7 @@ Each category contains explicit subtypes.
 
 #### `virtualization`
 
-- `esxi-container`
+- `esxi-context`
 - `vmware-cluster`
 - `virtual-switch`
 - `distributed-virtual-switch`
@@ -140,7 +140,7 @@ An object must always be addressable as:
 Example:
 
 - `compute / server / physical`
-- `compute / server / esxi-host`
+- `compute / server / esxi`
 - `network / switch / leaf`
 - `storage / datastore / vmfs`
 
@@ -148,12 +148,12 @@ This keeps the catalog stable while still allowing design-specific specializatio
 
 ## ESXi Nested Design Model
 
-ESXi is not a standalone flat object. It is a virtualization container that sits beneath a physical server and unlocks the design of virtualization assets under that host.
+ESXi is not a standalone entity type. It is represented as a `PhysicalServer` leaf with `role: esxi` and `os: ESXi`, and that leaf unlocks contextual virtualization branches under the host.
 
 ### Containment Model
 
-- `server` contains `esxi-container`
-- `esxi-container` contains:
+- `server` contains the ESXi-role physical server leaf
+- the ESXi-selected context exposes:
   - `virtual-switch`
   - `distributed-virtual-switch`
   - `port-group`
@@ -163,7 +163,7 @@ ESXi is not a standalone flat object. It is a virtualization container that sits
 
 ### Design Meaning
 
-The physical server remains the root hardware object. When the server is assigned the ESXi role, the UI and data model should expose the virtualization subtree beneath it.
+The physical server remains the root hardware object. When that server is assigned the ESXi role, the UI and data model should expose the virtualization subtree beneath it.
 
 That subtree should be treated as a design workspace for:
 
@@ -241,12 +241,12 @@ The following schemas are the required first-pass examples. Each subtype should 
 }
 ```
 
-### ESXi Host Container
+### ESXi Host Context
 
 ```json
 {
   "category": "virtualization",
-  "subtype": "esxi-container",
+  "subtype": "esxi-context",
   "properties": {
     "version": "8.0",
     "licenseMode": "standard",
@@ -258,7 +258,7 @@ The following schemas are the required first-pass examples. Each subtype should 
 Recommended semantics:
 
 - parent is the physical server
-- child objects under the container are virtualization design objects
+- child objects under the selected context are virtualization design objects
 - host-level network and storage attachments live here
 
 ### VMware Cluster
@@ -395,10 +395,10 @@ Relationships are separate from containment. They should be stored as typed edge
 
 ### Required Examples
 
-- `server contains esxi-container`
-- `esxi-container contains virtual-switch`
+- `server contains an ESXi-role physical server leaf`
+- `that ESXi context contains virtual-switch`
 - `vm attachedTo port-group`
-- `esxi-container connectsTo network-port`
+- `that ESXi context connectsTo network-port`
 - `network-port cabledTo network-port`
 - `vm uses datastore`
 - `cluster uses datastore`
@@ -456,9 +456,9 @@ The model should remain PostgreSQL-ready from the start.
 - the UI object rail should render by category and subtype
 - the canvas should instantiate objects from catalog definitions, not ad hoc labels
 - the inspector should render subtype-aware forms from schema metadata
-- ESXi host expansion should be a nested editor flow, not a separate object family
+- ESXi host expansion should be a contextual editor flow, not a separate object family
 - physical and virtual network objects must stay traceable through explicit relationships
 
 ## Conclusion
 
-The next-phase architecture should use a hierarchical, explicit object catalog with typed subtypes, a nested ESXi design container, and relationship-driven topology modeling. SQLite is sufficient for the current MVP stage, as long as the schema stays normalized and portable enough to migrate to PostgreSQL later without changing the object model.
+The next-phase architecture should use a hierarchical, explicit object catalog with typed subtypes, an ESXi-role physical server leaf with contextual branches, and relationship-driven topology modeling. SQLite is sufficient for the current MVP stage, as long as the schema stays normalized and portable enough to migrate to PostgreSQL later without changing the object model.
