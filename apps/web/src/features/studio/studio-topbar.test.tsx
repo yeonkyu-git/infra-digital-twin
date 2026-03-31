@@ -10,6 +10,9 @@ test("renders the Korean studio top bar actions and layer labels", () => {
     <StudioTopbar layerToolbar={<LayerToolbar activeLayers={["physical", "backup"]} />} />
   );
 
+  assert.match(markup, /인프라 디지털 트윈/);
+  assert.match(markup, /설계 스튜디오/);
+  assert.match(markup, /토폴로지 작업 공간/);
   assert.match(markup, /새 캔버스/);
   assert.match(markup, /저장/);
   assert.match(markup, /불러오기/);

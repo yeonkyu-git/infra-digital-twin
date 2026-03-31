@@ -8,12 +8,12 @@ export function StudioTopbar({ layerToolbar }: StudioTopbarProps) {
   return (
     <header className="shell__header shell__header--studio" data-testid="studio-topbar">
       <div className="studio-topbar__brand">
-        <p className="shell__eyebrow">Studio</p>
-        <h1>디지털 트윈 스튜디오</h1>
-        <p className="studio-topbar__subtitle">Topology workspace</p>
+        <p className="shell__eyebrow">인프라 디지털 트윈</p>
+        <h1>설계 스튜디오</h1>
+        <p className="studio-topbar__subtitle">토폴로지 작업 공간</p>
       </div>
 
-      <div className="studio-topbar__actions" aria-label="Studio actions">
+      <div className="studio-topbar__actions" aria-label="스튜디오 작업">
         <button type="button" className="studio-topbar__action">
           새 캔버스
         </button>

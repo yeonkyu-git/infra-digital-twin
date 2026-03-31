@@ -11,4 +11,7 @@ test("shows the studio shell regions", () => {
   assert.match(markup, /data-testid="studio-object-rail"/);
   assert.match(markup, /data-testid="studio-canvas-region"/);
   assert.match(markup, /data-testid="studio-inspector-region"/);
+  assert.match(markup, /인프라 디지털 트윈/);
+  assert.match(markup, /설계 스튜디오/);
+  assert.match(markup, /레이어 전환/);
 });

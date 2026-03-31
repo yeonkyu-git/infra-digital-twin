@@ -11,5 +11,6 @@ test("renders the active layer controls", () => {
   assert.match(markup, /가상/);
   assert.match(markup, /백업/);
   assert.match(markup, /role="toolbar"/);
+  assert.match(markup, /aria-label="레이어 전환"/);
   assert.match(markup, /aria-pressed="true"/);
 });

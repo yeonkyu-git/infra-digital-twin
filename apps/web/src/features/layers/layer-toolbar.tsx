@@ -15,7 +15,7 @@ export function LayerToolbar({ activeLayers, onToggleLayer }: LayerToolbarProps)
   };
 
   return (
-    <div className="topology-canvas__toolbar studio-layer-toolbar" role="toolbar" aria-label="레이어">
+    <div className="topology-canvas__toolbar studio-layer-toolbar" role="toolbar" aria-label="레이어 전환">
       {canvasLayers.map((layer) => {
         const isActive = activeLayers.includes(layer);
 
