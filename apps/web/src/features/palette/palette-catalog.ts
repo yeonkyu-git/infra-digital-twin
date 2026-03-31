@@ -82,7 +82,7 @@ export const ESXI_CONTEXTUAL_ROOTS: PaletteCatalogNode[] = [
     level: "문맥 분류",
     children: [
       {
-        id: "esxi-context-virtualization-vmware-cluster",
+        id: "esxi-context-virtualization-cluster",
         label: "클러스터",
         level: "실제 오브젝트",
         leafItem: {
@@ -97,7 +97,7 @@ export const ESXI_CONTEXTUAL_ROOTS: PaletteCatalogNode[] = [
         }
       },
       {
-        id: "esxi-context-virtualization-virtual-switch",
+        id: "esxi-context-virtualization-switch",
         label: "가상 스위치",
         level: "실제 오브젝트",
         leafItem: {
@@ -157,12 +157,33 @@ export const ESXI_CONTEXTUAL_ROOTS: PaletteCatalogNode[] = [
     ]
   },
   {
-    id: "esxi-context-backup",
-    label: "백업",
+    id: "esxi-context-workload",
+    label: "워크로드",
     level: "문맥 분류",
     children: [
       {
-        id: "esxi-context-backup-policy",
+        id: "esxi-context-workload-vm",
+        label: "가상 머신",
+        level: "실제 오브젝트",
+        leafItem: {
+          type: "VM",
+          title: "가상 머신",
+          attributes: {
+            guestOs: "Application workload"
+          },
+          category: "virtualization",
+          subtype: "vm"
+        }
+      }
+    ]
+  },
+  {
+    id: "esxi-context-protection",
+    label: "보호",
+    level: "문맥 분류",
+    children: [
+      {
+        id: "esxi-context-protection-backup",
         label: "백업 정책",
         level: "실제 오브젝트",
         leafItem: {
@@ -174,16 +195,9 @@ export const ESXI_CONTEXTUAL_ROOTS: PaletteCatalogNode[] = [
           category: "policy",
           subtype: "backup-policy"
         }
-      }
-    ]
-  },
-  {
-    id: "esxi-context-protection",
-    label: "보호",
-    level: "문맥 분류",
-    children: [
+      },
       {
-        id: "esxi-context-protection-policy",
+        id: "esxi-context-protection-availability",
         label: "가용성 정책",
         level: "실제 오브젝트",
         leafItem: {

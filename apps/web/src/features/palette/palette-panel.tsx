@@ -24,7 +24,11 @@ export interface PaletteStepperViewProps {
   onPick?: (item: PaletteItem) => void;
 }
 
-function renderNode(node: PaletteCatalogNode, onAdvance: (label: string) => void, onPick?: (item: PaletteItem) => void) {
+function renderNode(
+  node: PaletteCatalogNode,
+  onAdvance: (label: string) => void,
+  onPick?: (item: PaletteItem) => void
+) {
   const isLeaf = Boolean(node.leafItem);
 
   return (

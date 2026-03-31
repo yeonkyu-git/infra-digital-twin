@@ -69,7 +69,7 @@ test("switches to contextual ESXi roots after an ESXi-role server is selected", 
   assert.match(markup, /가상화/);
   assert.match(markup, /네트워크/);
   assert.match(markup, /스토리지/);
-  assert.match(markup, /백업/);
+  assert.match(markup, /워크로드/);
   assert.match(markup, /보호/);
   assert.doesNotMatch(markup, /서버/);
 });
