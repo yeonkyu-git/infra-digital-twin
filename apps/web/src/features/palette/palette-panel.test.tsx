@@ -6,8 +6,8 @@ import {
   advancePaletteNavigatorState,
   createPaletteNavigatorState,
   goBackPaletteNavigatorState,
-  GLOBAL_PALETTE_ROOTS,
-  ESXI_CONTEXTUAL_ROOTS
+  ESXI_CONTEXTUAL_ROOTS,
+  GLOBAL_PALETTE_ROOTS
 } from "./palette-catalog";
 import { PaletteStepperView } from "./palette-panel";
 
@@ -32,7 +32,7 @@ test("steps through the palette levels and shows one screen per stage", () => {
   let markup = renderStep(state);
 
   assert.ok(markup.includes("단계 전환"));
-  assert.ok(markup.includes(serverRoot.level));
+  assert.ok(markup.includes("대분류"));
   assert.ok(markup.includes(serverRoot.label));
   assert.ok(!markup.includes(physicalServer.label));
   assert.ok(!markup.includes("뒤로 가기"));
@@ -42,7 +42,7 @@ test("steps through the palette levels and shows one screen per stage", () => {
   state = advancePaletteNavigatorState(state, serverRoot.label);
   markup = renderStep(state);
   assert.ok(markup.includes("뒤로 가기"));
-  assert.ok(markup.includes(physicalServer.level));
+  assert.ok(markup.includes("중분류"));
   assert.ok(markup.includes(physicalServer.label));
   assert.ok(markup.includes(serverRoot.label));
   assert.ok(!markup.includes(serverRole.label));
@@ -51,14 +51,14 @@ test("steps through the palette levels and shows one screen per stage", () => {
   state = advancePaletteNavigatorState(state, physicalServer.label);
   markup = renderStep(state);
   assert.ok(markup.includes("뒤로 가기"));
-  assert.ok(markup.includes(serverRole.level));
+  assert.ok(markup.includes("문맥 분류"));
   assert.ok(markup.includes(serverRole.label));
   assert.ok(!markup.includes(esxiLeaf.label));
 
   state = advancePaletteNavigatorState(state, serverRole.label);
   markup = renderStep(state);
   assert.ok(markup.includes("뒤로 가기"));
-  assert.ok(markup.includes(esxiLeaf.level));
+  assert.ok(markup.includes("실제 오브젝트"));
   assert.ok(markup.includes(esxiLeaf.label));
   assert.ok(markup.includes('data-kind="leaf"'));
   assert.ok(markup.includes('data-entity-type="PhysicalServer"'));
@@ -66,7 +66,7 @@ test("steps through the palette levels and shows one screen per stage", () => {
 
   state = goBackPaletteNavigatorState(state);
   markup = renderStep(state);
-  assert.ok(markup.includes(serverRole.level));
+  assert.ok(markup.includes("문맥 분류"));
   assert.ok(markup.includes(serverRole.label));
   assert.ok(!markup.includes(esxiLeaf.label));
 });
