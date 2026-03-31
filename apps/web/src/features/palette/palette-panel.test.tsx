@@ -5,7 +5,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   advancePaletteNavigatorState,
   createPaletteNavigatorState,
-  goBackPaletteNavigatorState
+  goBackPaletteNavigatorState,
+  GLOBAL_PALETTE_ROOTS,
+  ESXI_CONTEXTUAL_ROOTS
 } from "./palette-catalog";
 import { PaletteStepperView } from "./palette-panel";
 
@@ -16,60 +18,73 @@ function renderStep(state: Parameters<typeof PaletteStepperView>[0]["state"]) {
 }
 
 test("steps through the palette levels and shows one screen per stage", () => {
+  const serverRoot = GLOBAL_PALETTE_ROOTS[0];
+  const physicalServer = serverRoot.children?.[0];
+  const serverRole = physicalServer?.children?.[0];
+  const esxiLeaf = serverRole?.children?.[0];
+
+  assert.ok(serverRoot);
+  assert.ok(physicalServer);
+  assert.ok(serverRole);
+  assert.ok(esxiLeaf);
+
   let state = createPaletteNavigatorState();
   let markup = renderStep(state);
 
-  assert.match(markup, /단계 전환/);
-  assert.match(markup, /대분류/);
-  assert.match(markup, /서버/);
-  assert.doesNotMatch(markup, /물리 서버/);
-  assert.doesNotMatch(markup, /뒤로 가기/);
-  assert.match(markup, /data-kind="branch"/);
-  assert.doesNotMatch(markup, /data-kind="leaf"/);
+  assert.ok(markup.includes("단계 전환"));
+  assert.ok(markup.includes(serverRoot.level));
+  assert.ok(markup.includes(serverRoot.label));
+  assert.ok(!markup.includes(physicalServer.label));
+  assert.ok(!markup.includes("뒤로 가기"));
+  assert.ok(markup.includes('data-kind="branch"'));
+  assert.ok(!markup.includes('data-kind="leaf"'));
 
-  state = advancePaletteNavigatorState(state, "서버");
+  state = advancePaletteNavigatorState(state, serverRoot.label);
   markup = renderStep(state);
-  assert.match(markup, /뒤로 가기/);
-  assert.match(markup, /중분류/);
-  assert.match(markup, /물리 서버/);
-  assert.doesNotMatch(markup, /역할/);
-  assert.doesNotMatch(markup, /ESXi/);
+  assert.ok(markup.includes("뒤로 가기"));
+  assert.ok(markup.includes(physicalServer.level));
+  assert.ok(markup.includes(physicalServer.label));
+  assert.ok(markup.includes(serverRoot.label));
+  assert.ok(!markup.includes(serverRole.label));
+  assert.ok(!markup.includes(esxiLeaf.label));
 
-  state = advancePaletteNavigatorState(state, "물리 서버");
+  state = advancePaletteNavigatorState(state, physicalServer.label);
   markup = renderStep(state);
-  assert.match(markup, /뒤로 가기/);
-  assert.match(markup, /문맥 분류/);
-  assert.match(markup, /역할/);
-  assert.doesNotMatch(markup, /ESXi/);
+  assert.ok(markup.includes("뒤로 가기"));
+  assert.ok(markup.includes(serverRole.level));
+  assert.ok(markup.includes(serverRole.label));
+  assert.ok(!markup.includes(esxiLeaf.label));
 
-  state = advancePaletteNavigatorState(state, "역할");
+  state = advancePaletteNavigatorState(state, serverRole.label);
   markup = renderStep(state);
-  assert.match(markup, /뒤로 가기/);
-  assert.match(markup, /실제 오브젝트/);
-  assert.match(markup, /ESXi/);
-  assert.match(markup, /data-kind="leaf"/);
+  assert.ok(markup.includes("뒤로 가기"));
+  assert.ok(markup.includes(esxiLeaf.level));
+  assert.ok(markup.includes(esxiLeaf.label));
+  assert.ok(markup.includes('data-kind="leaf"'));
+  assert.ok(markup.includes('data-entity-type="PhysicalServer"'));
+  assert.ok(markup.includes('data-palette-node="leaf"'));
 
   state = goBackPaletteNavigatorState(state);
   markup = renderStep(state);
-  assert.match(markup, /문맥 분류/);
-  assert.match(markup, /역할/);
-  assert.doesNotMatch(markup, /ESXi/);
+  assert.ok(markup.includes(serverRole.level));
+  assert.ok(markup.includes(serverRole.label));
+  assert.ok(!markup.includes(esxiLeaf.label));
 });
 
 test("switches to contextual ESXi roots after an ESXi-role server is selected", () => {
-  const state = createPaletteNavigatorState({
-    type: "PhysicalServer",
-    role: "esxi",
-    attributes: { os: "ESXi" }
-  });
+  const markup = renderStep(
+    createPaletteNavigatorState({
+      type: "PhysicalServer",
+      role: "esxi",
+      attributes: { os: "ESXi" }
+    })
+  );
 
-  const markup = renderStep(state);
-
-  assert.match(markup, /문맥 분류/);
-  assert.match(markup, /가상화/);
-  assert.match(markup, /네트워크/);
-  assert.match(markup, /스토리지/);
-  assert.match(markup, /워크로드/);
-  assert.match(markup, /보호/);
-  assert.doesNotMatch(markup, /서버/);
+  assert.ok(markup.includes(ESXI_CONTEXTUAL_ROOTS[0].level));
+  assert.ok(markup.includes(ESXI_CONTEXTUAL_ROOTS[0].label));
+  assert.ok(markup.includes(ESXI_CONTEXTUAL_ROOTS[1].label));
+  assert.ok(markup.includes(ESXI_CONTEXTUAL_ROOTS[2].label));
+  assert.ok(markup.includes(ESXI_CONTEXTUAL_ROOTS[3].label));
+  assert.ok(markup.includes(ESXI_CONTEXTUAL_ROOTS[4].label));
+  assert.ok(!markup.includes(GLOBAL_PALETTE_ROOTS[0].label));
 });

@@ -24,31 +24,49 @@ export interface PaletteStepperViewProps {
   onPick?: (item: PaletteItem) => void;
 }
 
-function renderNode(
-  node: PaletteCatalogNode,
-  onAdvance: (label: string) => void,
-  onPick?: (item: PaletteItem) => void
-) {
+interface PaletteStepItemProps {
+  node: PaletteCatalogNode;
+  onAdvance: (label: string) => void;
+  onPick?: (item: PaletteItem) => void;
+}
+
+function getPaletteStepItemClassName(isLeaf: boolean) {
+  return `palette-stepper__item ${isLeaf ? "palette-stepper__item--leaf" : "palette-stepper__item--branch"}`;
+}
+
+function getPaletteStepItemMeta(item: PaletteItem) {
+  const segments = [item.category, item.subtype];
+
+  if (item.role) {
+    segments.push(item.role);
+  }
+
+  if (item.variant) {
+    segments.push(item.variant);
+  }
+
+  return segments.filter(Boolean).join(" / ");
+}
+
+function PaletteStepItem({ node, onAdvance, onPick }: PaletteStepItemProps) {
   const isLeaf = Boolean(node.leafItem);
+  const leafItem = node.leafItem;
 
   return (
     <button
-      key={node.id}
       type="button"
-      className={`palette-stepper__item ${isLeaf ? "palette-stepper__item--leaf" : "palette-stepper__item--branch"}`}
+      className={getPaletteStepItemClassName(isLeaf)}
       data-kind={isLeaf ? "leaf" : "branch"}
-      onClick={() => (isLeaf ? onPick?.(node.leafItem as PaletteItem) : onAdvance(node.label))}
+      data-entity-type={leafItem?.type}
+      data-palette-node={isLeaf ? "leaf" : "branch"}
+      onClick={() => (leafItem ? onPick?.(leafItem) : onAdvance(node.label))}
     >
       <span className="palette-stepper__item-label">{node.label}</span>
       <span className="palette-stepper__item-level">{node.level}</span>
-      {isLeaf && node.leafItem ? (
+      {leafItem ? (
         <>
-          <span className="palette-stepper__item-meta">
-            {node.leafItem.category} / {node.leafItem.subtype}
-            {node.leafItem.role ? ` / ${node.leafItem.role}` : ""}
-            {node.leafItem.variant ? ` / ${node.leafItem.variant}` : ""}
-          </span>
-          <span className="palette-stepper__item-type">{node.leafItem.type}</span>
+          <span className="palette-stepper__item-meta">{getPaletteStepItemMeta(leafItem)}</span>
+          <span className="palette-stepper__item-type">{leafItem.type}</span>
         </>
       ) : null}
     </button>
@@ -61,7 +79,7 @@ export function PaletteStepperView({ state, onBack, onAdvance, onPick }: Palette
   const canGoBack = canGoBackPaletteState(state);
 
   return (
-    <section className="palette-stepper" aria-label="palette">
+    <section className="palette-stepper" aria-label="palette" data-palette-level={currentLevel}>
       <header className="palette-stepper__header">
         <div className="palette-stepper__title-group">
           <p className="palette-stepper__eyebrow">단계 전환</p>
@@ -75,7 +93,9 @@ export function PaletteStepperView({ state, onBack, onAdvance, onPick }: Palette
         ) : null}
       </header>
       <div className="palette-stepper__items" data-step={currentLevel}>
-        {currentNodes.map((node) => renderNode(node, onAdvance, onPick))}
+        {currentNodes.map((node) => (
+          <PaletteStepItem key={node.id} node={node} onAdvance={onAdvance} onPick={onPick} />
+        ))}
       </div>
     </section>
   );
