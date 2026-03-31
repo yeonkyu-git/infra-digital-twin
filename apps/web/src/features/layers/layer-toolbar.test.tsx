@@ -4,7 +4,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { LayerToolbar } from "./layer-toolbar";
 
-test("renders the active layer controls", () => {
+test("renders the Korean layer labels and active states", () => {
   const markup = renderToStaticMarkup(<LayerToolbar activeLayers={["physical", "backup"]} />);
 
   assert.match(markup, /물리/);
@@ -12,5 +12,6 @@ test("renders the active layer controls", () => {
   assert.match(markup, /백업/);
   assert.match(markup, /role="toolbar"/);
   assert.match(markup, /aria-label="레이어 전환"/);
-  assert.match(markup, /aria-pressed="true"/);
+  assert.equal((markup.match(/aria-pressed="true"/g) ?? []).length, 2);
+  assert.equal((markup.match(/<button/g) ?? []).length, 3);
 });
