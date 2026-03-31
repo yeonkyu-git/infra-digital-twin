@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infra Digital Twin UI Mockup</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef2f4;
+      --canvas: #fbfcfd;
+      --panel: rgba(255, 255, 255, 0.9);
+      --panel-strong: #ffffff;
+      --line: #d9e1e7;
+      --line-strong: #9cb6c8;
+      --text: #153041;
+      --muted: #6f8796;
+      --accent: #2b6f92;
+      --accent-soft: #d9ecf5;
+      --teal: #2f8f83;
+      --warn: #cb8b2b;
+      --danger: #bf5353;
+      --shadow: 0 18px 48px rgba(35, 72, 96, 0.08);
+      font-family: "Pretendard", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(92, 144, 176, 0.12), transparent 24%),
+        linear-gradient(180deg, #f5f7f9, #edf1f4 55%, #e8edf1);
+      color: var(--text);
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: 72px 1fr;
+      min-height: 100vh;
+      padding: 18px;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border: 1px solid rgba(149, 174, 192, 0.35);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+
+    .brand strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 24px;
+      letter-spacing: -0.04em;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill, .action {
+      border: 1px solid rgba(143, 168, 185, 0.48);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 13px;
+      box-shadow: 0 6px 16px rgba(29, 64, 86, 0.05);
+    }
+
+    .action--accent {
+      background: linear-gradient(180deg, #eef8fc, #dcedf5);
+      border-color: rgba(70, 126, 158, 0.46);
+      color: var(--accent);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr) 336px;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .sidebar, .detail {
+      border: 1px solid rgba(149, 174, 192, 0.35);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .sidebar h2, .detail h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .section-label {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .object-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .object-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid #dde6ec;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(247,249,251,0.96));
+    }
+
+    .icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .object-item strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .object-item span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .canvas-wrap {
+      border: 1px solid rgba(149, 174, 192, 0.35);
+      border-radius: 28px;
+      background: var(--canvas);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 58px 1fr;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 18px;
+      border-bottom: 1px solid #e4eaef;
+      background: rgba(255,255,255,0.92);
+    }
+
+    .canvas-toolbar strong {
+      font-size: 15px;
+    }
+
+    .layers {
+      display: flex;
+      gap: 8px;
+    }
+
+    .layer {
+      padding: 8px 12px;
+      border: 1px solid #d7e2ea;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .layer.active {
+      color: var(--accent);
+      background: #edf6fb;
+      border-color: #bdd7e6;
+    }
+
+    .canvas {
+      position: relative;
+      background:
+        linear-gradient(rgba(112, 144, 164, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(112, 144, 164, 0.06) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255,255,255,0.96), rgba(247,250,252,0.96));
+      background-size: 28px 28px, 28px 28px, auto;
+    }
+
+    .guide-zone {
+      position: absolute;
+      inset: 30px 36px 36px;
+      border: 1px dashed #bfd2dd;
+      border-radius: 26px;
+      background: rgba(242, 248, 251, 0.6);
+    }
+
+    .guide-zone > span {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .node {
+      position: absolute;
+      min-width: 144px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid #cbd8e0;
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 12px 24px rgba(34, 62, 85, 0.08);
+    }
+
+    .node small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .node strong {
+      font-size: 14px;
+    }
+
+    .node.zone { top: 92px; left: 92px; }
+    .node.server-a { top: 184px; left: 260px; }
+    .node.server-b { top: 294px; left: 260px; }
+    .node.cluster { top: 124px; left: 500px; border-color: #b9d5c8; }
+    .node.datastore { top: 286px; left: 520px; border-color: #bfd7e8; }
+    .node.vm { top: 202px; left: 748px; border-color: #d8c7ef; }
+    .node.selected {
+      border-color: #2b6f92;
+      box-shadow: 0 0 0 4px rgba(43, 111, 146, 0.12), 0 14px 28px rgba(34, 62, 85, 0.12);
+    }
+
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    path {
+      fill: none;
+      stroke: #87aac0;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .detail-card {
+      padding: 14px;
+      border: 1px solid #e1e9ee;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.94);
+      margin-bottom: 12px;
+    }
+
+    .detail-card h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+
+    .meta-list, .risk-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .risk {
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    .risk.warn { background: #fff7e7; color: #946318; }
+    .risk.danger { background: #fdecec; color: #9e3f3f; }
+    .risk.info { background: #edf7fb; color: #2b6f92; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <small>ARCHITECT STUDIO</small>
+        <strong>인프라 디지털 트윈</strong>
+      </div>
+      <div class="top-actions">
+        <div class="pill">레이어: 물리 / 가상 / 백업</div>
+        <button class="action">새 캔버스</button>
+        <button class="action">저장</button>
+        <button class="action">검증</button>
+        <button class="action action--accent">AI 리뷰</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="section-label">Object Bar</div>
+        <h2>오브젝트</h2>
+        <div class="object-list">
+          <div class="object-item"><div class="icon">구</div><div><strong>구역</strong><span>관리 / 운영 / 백업 / DR</span></div></div>
+          <div class="object-item"><div class="icon">플</div><div><strong>플랫폼</strong><span>SimpliVity / VMware</span></div></div>
+          <div class="object-item"><div class="icon">서</div><div><strong>물리서버</strong><span>ESXi / Linux / Windows</span></div></div>
+          <div class="object-item"><div class="icon">스</div><div><strong>스위치</strong><span>물리 포트 / 업링크</span></div></div>
+          <div class="object-item"><div class="icon">클</div><div><strong>클러스터</strong><span>HA / 자원 풀</span></div></div>
+          <div class="object-item"><div class="icon">데</div><div><strong>데이터스토어</strong><span>SimpliVity 스토리지</span></div></div>
+          <div class="object-item"><div class="icon">가</div><div><strong>가상머신</strong><span>워크로드 배치</span></div></div>
+          <div class="object-item"><div class="icon">백</div><div><strong>백업정책</strong><span>스케줄 / 보존 / 복구지점</span></div></div>
+        </div>
+      </aside>
+
+      <section class="canvas-wrap">
+        <div class="canvas-toolbar">
+          <strong>설계 캔버스</strong>
+          <div class="layers">
+            <div class="layer active">물리</div>
+            <div class="layer active">가상</div>
+            <div class="layer">백업</div>
+          </div>
+        </div>
+        <div class="canvas">
+          <div class="guide-zone">
+            <span>운영 구역</span>
+          </div>
+          <svg viewBox="0 0 960 640" aria-hidden="true">
+            <path d="M168 132 C250 132, 248 208, 330 208" />
+            <path d="M168 132 C250 132, 248 318, 330 318" />
+            <path d="M404 208 C470 208, 492 158, 560 158" />
+            <path d="M404 318 C470 318, 500 332, 578 332" />
+            <path d="M642 164 C720 164, 742 226, 812 226" />
+          </svg>
+
+          <div class="node zone"><small>구역</small><strong>운영 구역</strong></div>
+          <div class="node server-a"><small>물리서버</small><strong>ESXi Host A</strong></div>
+          <div class="node server-b"><small>물리서버</small><strong>ESXi Host B</strong></div>
+          <div class="node cluster selected"><small>클러스터</small><strong>SimpliVity Cluster</strong></div>
+          <div class="node datastore"><small>데이터스토어</small><strong>Primary Datastore</strong></div>
+          <div class="node vm"><small>가상머신</small><strong>업무 VM 01</strong></div>
+        </div>
+      </section>
+
+      <aside class="detail">
+        <div class="section-label">Inspector</div>
+        <h2>상세 정보</h2>
+        <div class="detail-card">
+          <h3>선택 객체</h3>
+          <div class="meta-list">
+            <div class="meta-row"><span>이름</span><strong>SimpliVity Cluster</strong></div>
+            <div class="meta-row"><span>유형</span><strong>클러스터</strong></div>
+            <div class="meta-row"><span>상태</span><strong style="color:#2f8f83">정상</strong></div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <h3>연결 관계</h3>
+          <div class="meta-list">
+            <div class="meta-row"><span>호스트</span><strong>2대</strong></div>
+            <div class="meta-row"><span>데이터스토어</span><strong>1개</strong></div>
+            <div class="meta-row"><span>가상머신</span><strong>12대</strong></div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <h3>리스크 검토</h3>
+          <div class="risk-list">
+            <div class="risk warn">업링크 이중화 검토 필요</div>
+            <div class="risk danger">백업 정책 미연결 워크로드 존재</div>
+            <div class="risk info">AI 권고: 운영망과 관리망 표시 분리 권장</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>
