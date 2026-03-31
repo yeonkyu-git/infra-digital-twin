@@ -1,5 +1,6 @@
 import { useCanvasStore } from "./store/canvas-store";
 import { LayerToolbar } from "./features/layers";
+import { PalettePanel } from "./features/palette";
 import { StudioTopbar } from "./features/studio";
 
 export function AppShell() {
@@ -13,7 +14,7 @@ export function AppShell() {
       />
 
       <aside className="shell__rail shell__rail--objects" data-testid="studio-object-rail">
-        <h2>Object Rail</h2>
+        <PalettePanel />
       </aside>
 
       <section className="shell__canvas" data-testid="studio-canvas-region">

@@ -39,11 +39,15 @@ button {
 }
 
 .shell {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 320px;
+  gap: 18px;
   min-height: 100vh;
   padding: 24px;
 }
 
 .shell__header {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -167,8 +171,27 @@ button {
   min-height: calc(100vh - 152px);
 }
 
+.shell__rail {
+  min-width: 0;
+}
+
+.shell__rail--objects {
+  grid-column: 1;
+  align-self: start;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--bg-panel);
+  box-shadow: var(--shadow);
+}
+
 .shell__canvas {
+  grid-column: 2;
   min-height: 720px;
+}
+
+.shell__rail--inspector {
+  grid-column: 3;
 }
 
 .shell__deck {

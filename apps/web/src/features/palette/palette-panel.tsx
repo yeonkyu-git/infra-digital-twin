@@ -9,42 +9,42 @@ export interface PaletteItem {
 export const defaultPaletteItems: PaletteItem[] = [
   {
     type: "Zone",
-    title: "Zone",
+    title: "구역",
     attributes: { purpose: "Production" }
   },
   {
     type: "Platform",
-    title: "Platform",
+    title: "플랫폼",
     attributes: { role: "Management plane" }
   },
   {
     type: "PhysicalServer",
-    title: "Physical Server",
+    title: "물리서버",
     attributes: { os: "ESXi" }
   },
   {
     type: "PhysicalSwitch",
-    title: "Physical Switch",
+    title: "스위치",
     attributes: { model: "ToR" }
   },
   {
     type: "VMwareCluster",
-    title: "VMware Cluster",
+    title: "클러스터",
     attributes: { policy: "HA enabled" }
   },
   {
     type: "Datastore",
-    title: "Datastore",
+    title: "데이터스토어",
     attributes: { capacity: "Shared HCI storage" }
   },
   {
     type: "VM",
-    title: "VM",
+    title: "가상머신",
     attributes: { os: "Application workload" }
   },
   {
     type: "BackupPolicy",
-    title: "Backup Policy",
+    title: "백업정책",
     attributes: { schedule: "Hourly" }
   }
 ];
