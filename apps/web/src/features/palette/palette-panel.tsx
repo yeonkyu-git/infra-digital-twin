@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type DragEvent } from "react";
 import {
   advancePaletteNavigatorState,
   canGoBackPaletteState,
@@ -11,6 +11,7 @@ import {
   type PaletteNavigatorState,
   type SelectedServerContext
 } from "./palette-catalog";
+import { PALETTE_DRAG_MIME, createPaletteDragPayload } from "./palette-dnd";
 
 export interface PalettePanelProps {
   selectedServer?: SelectedServerContext | null;
@@ -52,13 +53,24 @@ function PaletteStepItem({ node, onAdvance, onPick }: PaletteStepItemProps) {
   const isLeaf = Boolean(node.leafItem);
   const leafItem = node.leafItem;
 
+  function handleDragStart(event: DragEvent<HTMLButtonElement>) {
+    if (!leafItem) {
+      return;
+    }
+
+    event.dataTransfer.effectAllowed = "copy";
+    event.dataTransfer.setData(PALETTE_DRAG_MIME, createPaletteDragPayload(leafItem));
+  }
+
   return (
     <button
       type="button"
       className={getPaletteStepItemClassName(isLeaf)}
+      draggable={isLeaf ? true : undefined}
       data-kind={isLeaf ? "leaf" : "branch"}
       data-entity-type={leafItem?.type}
       data-palette-node={isLeaf ? "leaf" : "branch"}
+      onDragStart={handleDragStart}
       onClick={() => (leafItem ? onPick?.(leafItem) : onAdvance(node.label))}
     >
       <span className="palette-stepper__item-label">{node.label}</span>

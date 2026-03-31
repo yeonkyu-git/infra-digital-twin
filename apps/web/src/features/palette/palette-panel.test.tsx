@@ -9,6 +9,7 @@ import {
   ESXI_CONTEXTUAL_ROOTS,
   GLOBAL_PALETTE_ROOTS
 } from "./palette-catalog";
+import { PALETTE_DRAG_MIME, createPaletteDragPayload, parsePaletteDragPayload } from "./palette-dnd";
 import { PaletteStepperView } from "./palette-panel";
 
 function renderStep(state: Parameters<typeof PaletteStepperView>[0]["state"]) {
@@ -87,4 +88,33 @@ test("switches to contextual ESXi roots after an ESXi-role server is selected", 
   assert.ok(markup.includes(ESXI_CONTEXTUAL_ROOTS[3].label));
   assert.ok(markup.includes(ESXI_CONTEXTUAL_ROOTS[4].label));
   assert.ok(!markup.includes(GLOBAL_PALETTE_ROOTS[0].label));
+});
+
+test("makes only final leaf objects draggable and serializes their drag payload", () => {
+  const serverRoot = GLOBAL_PALETTE_ROOTS[0];
+  const physicalServer = serverRoot.children?.[0];
+  const serverRole = physicalServer?.children?.[0];
+  const esxiLeaf = serverRole?.children?.[0];
+
+  assert.ok(serverRoot);
+  assert.ok(physicalServer);
+  assert.ok(serverRole);
+  assert.ok(esxiLeaf?.leafItem);
+
+  let state = createPaletteNavigatorState();
+  let markup = renderStep(state);
+  assert.equal(markup.includes('draggable="true"'), false);
+
+  state = advancePaletteNavigatorState(state, serverRoot.label);
+  state = advancePaletteNavigatorState(state, physicalServer.label);
+  state = advancePaletteNavigatorState(state, serverRole.label);
+  markup = renderStep(state);
+
+  assert.equal(markup.includes('draggable="true"'), true);
+  assert.equal(markup.includes(`data-entity-type="${esxiLeaf.leafItem.type}"`), true);
+  assert.equal(createPaletteDragPayload(esxiLeaf.leafItem), JSON.stringify(esxiLeaf.leafItem));
+  assert.deepEqual(
+    parsePaletteDragPayload(PALETTE_DRAG_MIME, createPaletteDragPayload(esxiLeaf.leafItem)),
+    esxiLeaf.leafItem
+  );
 });
