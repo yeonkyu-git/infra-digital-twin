@@ -1,46 +1,39 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { resolveContextualPalettePath, resolvePalettePath } from "./palette-catalog";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { PalettePanel } from "./palette-panel";
 
-test("defines the global four-step palette flow and ESXi physical-server leaf", () => {
-  const resolved = resolvePalettePath(["서버", "물리 서버", "역할", "ESXi"]);
+test("renders the stepwise global palette structure", () => {
+  const markup = renderToStaticMarkup(<PalettePanel />);
 
-  assert.deepEqual(resolved.levels.map((level) => level.label), [
-    "대분류",
-    "중분류",
-    "문맥 분류",
-    "실제 오브젝트"
-  ]);
-  assert.equal(resolved.current.label, "ESXi");
-  assert.equal(resolved.current.leafItem?.type, "PhysicalServer");
-  assert.equal(resolved.current.leafItem?.attributes.os, "ESXi");
-  assert.equal(resolved.current.leafItem?.attributes.role, "esxi");
+  assert.match(markup, /대분류/);
+  assert.match(markup, /중분류/);
+  assert.match(markup, /문맥 분류/);
+  assert.match(markup, /실제 오브젝트/);
+  assert.match(markup, /서버/);
+  assert.match(markup, /물리 서버/);
+  assert.match(markup, /역할/);
+  assert.match(markup, /ESXi/);
+  assert.doesNotMatch(markup, /platform \/ zone \/ platform/);
 });
 
-test("exposes contextual ESXi branches only for selected ESXi-role servers", () => {
-  const esxiContext = resolveContextualPalettePath(
-    {
-      type: "PhysicalServer",
-      role: "esxi",
-      attributes: { os: "ESXi" }
-    },
-    ["가상화"]
-  );
-  const linuxContext = resolveContextualPalettePath(
-    {
-      type: "PhysicalServer",
-      role: "physical",
-      attributes: { os: "Linux" }
-    },
-    ["가상화"]
+test("shows contextual ESXi branches only after ESXi-role selection", () => {
+  const defaultMarkup = renderToStaticMarkup(<PalettePanel />);
+  const contextualMarkup = renderToStaticMarkup(
+    <PalettePanel
+      selectedServer={{
+        type: "PhysicalServer",
+        role: "esxi",
+        attributes: { os: "ESXi" }
+      }}
+    />
   );
 
-  assert.deepEqual(esxiContext.children.map((item) => item.label), [
-    "가상화",
-    "네트워크",
-    "스토리지",
-    "백업",
-    "보호"
-  ]);
-  assert.equal(linuxContext.children.length, 0);
+  assert.doesNotMatch(defaultMarkup, /가상화/);
+  assert.match(contextualMarkup, /가상화/);
+  assert.match(contextualMarkup, /네트워크/);
+  assert.match(contextualMarkup, /스토리지/);
+  assert.match(contextualMarkup, /백업/);
+  assert.match(contextualMarkup, /보호/);
 });

@@ -1,11 +1,6 @@
-import type { EntityType } from "../../../../../packages/domain/src/entities";
+import type { EntityType } from "@infra/domain";
 
-export const PALETTE_FLOW_LEVELS = [
-  "대분류",
-  "중분류",
-  "문맥 분류",
-  "실제 오브젝트"
-] as const;
+export const PALETTE_FLOW_LEVELS = ["대분류", "중분류", "문맥 분류", "실제 오브젝트"] as const;
 
 export type PaletteFlowLevel = (typeof PALETTE_FLOW_LEVELS)[number];
 
@@ -27,12 +22,6 @@ export interface PaletteCatalogNode {
   leafItem?: PaletteItem;
 }
 
-export interface PalettePathResolution {
-  levels: Array<{ label: PaletteFlowLevel }>;
-  current: PaletteCatalogNode;
-  children: PaletteCatalogNode[];
-}
-
 export interface SelectedServerContext {
   type: EntityType;
   role?: string;
@@ -51,7 +40,7 @@ const esxiLeafItem: PaletteItem = {
   role: "esxi"
 };
 
-const globalPaletteTree: PaletteCatalogNode[] = [
+export const GLOBAL_PALETTE_ROOTS: PaletteCatalogNode[] = [
   {
     id: "compute",
     label: "서버",
@@ -81,7 +70,7 @@ const globalPaletteTree: PaletteCatalogNode[] = [
   }
 ];
 
-const contextualEsxiBranches: PaletteCatalogNode[] = [
+export const ESXI_CONTEXTUAL_ROOTS: PaletteCatalogNode[] = [
   {
     id: "esxi-context-virtualization",
     label: "가상화",
@@ -206,59 +195,14 @@ const contextualEsxiBranches: PaletteCatalogNode[] = [
   }
 ];
 
-function findNodeByPath(nodes: PaletteCatalogNode[], pathLabels: string[]): PaletteCatalogNode | undefined {
-  let currentNodes = nodes;
-  let currentNode: PaletteCatalogNode | undefined;
-
-  for (const label of pathLabels) {
-    currentNode = currentNodes.find((node) => node.label === label);
-    if (!currentNode) {
-      return undefined;
-    }
-
-    currentNodes = currentNode.children ?? [];
-  }
-
-  return currentNode;
-}
-
-export function resolvePalettePath(pathLabels: string[]): PalettePathResolution {
-  const levels = PALETTE_FLOW_LEVELS.map((label) => ({ label }));
-  const current = findNodeByPath(globalPaletteTree, pathLabels) ?? globalPaletteTree[0];
-
-  return {
-    levels,
-    current,
-    children: current.children ?? []
-  };
-}
-
-export function resolveContextualPalettePath(
-  selectedServer: SelectedServerContext | null | undefined,
-  pathLabels: string[]
-): PalettePathResolution {
-  const isEsxiRole =
+export function isSelectedEsxiServer(selectedServer: SelectedServerContext | null | undefined): boolean {
+  return (
     selectedServer?.type === "PhysicalServer" &&
     selectedServer.role === "esxi" &&
-    selectedServer.attributes.os === "ESXi";
+    selectedServer.attributes.os === "ESXi"
+  );
+}
 
-  if (!isEsxiRole) {
-    return {
-      levels: PALETTE_FLOW_LEVELS.map((label) => ({ label })),
-      current: {
-        id: "contextual-empty",
-        label: "",
-        level: "대분류"
-      },
-      children: []
-    };
-  }
-
-  const current = findNodeByPath(contextualEsxiBranches, pathLabels) ?? contextualEsxiBranches[0];
-
-  return {
-    levels: PALETTE_FLOW_LEVELS.map((label) => ({ label })),
-    current,
-    children: contextualEsxiBranches
-  };
+export function getPaletteRoots(selectedServer: SelectedServerContext | null | undefined): PaletteCatalogNode[] {
+  return isSelectedEsxiServer(selectedServer) ? ESXI_CONTEXTUAL_ROOTS : GLOBAL_PALETTE_ROOTS;
 }
