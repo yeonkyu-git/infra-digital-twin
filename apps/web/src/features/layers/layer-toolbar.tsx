@@ -8,8 +8,14 @@ export interface LayerToolbarProps {
 }
 
 export function LayerToolbar({ activeLayers, onToggleLayer }: LayerToolbarProps) {
+  const layerLabels: Record<CanvasLayer, string> = {
+    physical: "물리",
+    virtual: "가상",
+    backup: "백업"
+  };
+
   return (
-    <div className="topology-canvas__toolbar" aria-label="Topology layers">
+    <div className="topology-canvas__toolbar studio-layer-toolbar" role="toolbar" aria-label="레이어">
       {canvasLayers.map((layer) => {
         const isActive = activeLayers.includes(layer);
 
@@ -21,7 +27,7 @@ export function LayerToolbar({ activeLayers, onToggleLayer }: LayerToolbarProps)
             aria-pressed={isActive}
             onClick={() => onToggleLayer?.(layer)}
           >
-            {layer}
+            {layerLabels[layer]}
           </button>
         );
       })}

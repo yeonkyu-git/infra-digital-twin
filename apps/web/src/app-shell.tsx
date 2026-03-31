@@ -1,9 +1,16 @@
+import { useCanvasStore } from "./store/canvas-store";
+import { LayerToolbar } from "./features/layers";
+import { StudioTopbar } from "./features/studio";
+
 export function AppShell() {
+  const activeLayers = useCanvasStore((state) => state.activeLayers);
+  const toggleLayer = useCanvasStore((state) => state.toggleLayer);
+
   return (
     <div className="shell">
-      <header className="shell__header" data-testid="studio-topbar">
-        <h1>Studio Topbar</h1>
-      </header>
+      <StudioTopbar
+        layerToolbar={<LayerToolbar activeLayers={activeLayers} onToggleLayer={toggleLayer} />}
+      />
 
       <aside className="shell__rail shell__rail--objects" data-testid="studio-object-rail">
         <h2>Object Rail</h2>
