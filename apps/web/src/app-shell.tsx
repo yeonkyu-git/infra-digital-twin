@@ -1,4 +1,5 @@
 import { useCanvasStore } from "./store/canvas-store";
+import { TopologyCanvas } from "./features/canvas/topology-canvas";
 import { LayerToolbar } from "./features/layers";
 import { PalettePanel } from "./features/palette";
 import { StudioTopbar } from "./features/studio";
@@ -18,7 +19,7 @@ export function AppShell() {
       </aside>
 
       <section className="shell__canvas" data-testid="studio-canvas-region">
-        <h2>Canvas Region</h2>
+        <TopologyCanvas />
       </section>
 
       <aside className="shell__rail shell__rail--inspector" data-testid="studio-inspector-region">

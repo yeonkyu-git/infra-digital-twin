@@ -19,6 +19,7 @@ export function TopologyNodeCard({ node, selected, onSelect, badge, subtitle, to
       className={`topology-node topology-node--${tone}${selected ? " is-selected" : ""}`}
       style={{ left: node.position.x, top: node.position.y }}
       aria-pressed={selected}
+      data-selected={selected ? "true" : undefined}
       onClick={() => onSelect(node.id)}
     >
       <span className="topology-node__badge">{badge}</span>
