@@ -1,7 +1,5 @@
-.worktrees/
-worktrees/
-node_modules/
-dist/
-coverage/
-.env
-.env.*
+db/app.sqlite
+backend/.server.log
+backend/.server.pid
+Old/node_modules/
+frontend/.cache/

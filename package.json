@@ -1,8 +1,9 @@
 {
-  "name": "infra-digital-twin",
+  "name": "digital-twin-architecture-restart",
   "private": true,
-  "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "test": "node scripts/run-workspace-tests.js"
+    "dev": "node backend/src/server.js",
+    "start": "node backend/src/server.js",
+    "init-db": "node db/init.js"
   }
 }

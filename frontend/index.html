@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infrastructure Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen bg-[#071018] text-slate-100">
+    <div class="studio-shell min-h-screen">
+      <header class="studio-topbar border-b border-white/10 bg-[#0b141d]">
+        <div class="studio-topbar__inner">
+          <div class="studio-brand">
+            <div class="studio-brand__eyebrow">Infrastructure Studio</div>
+            <h1 class="studio-brand__title">디지털 트윈 콘솔</h1>
+          </div>
+
+          <div class="studio-topbar__actions">
+            <div class="studio-status hidden sm:block">
+              <div class="studio-status__label">상태</div>
+              <div id="status-text" class="studio-status__value">캔버스를 준비했습니다.</div>
+            </div>
+            <button id="load-button" type="button" class="studio-button studio-button--ghost">불러오기</button>
+            <button id="save-button" type="button" class="studio-button studio-button--primary">저장</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="studio-workspace">
+        <aside class="studio-library">
+          <div class="studio-panel-head">
+            <div class="studio-panel-head__eyebrow">Library</div>
+            <h2 class="studio-panel-head__title">Object Library</h2>
+          </div>
+          <div id="palette" class="studio-library__body space-y-6 p-4"></div>
+        </aside>
+
+        <section class="studio-canvas-shell">
+          <div class="studio-canvas-head">
+            <div>
+              <div class="studio-panel-head__eyebrow">Workspace</div>
+              <h2 class="studio-panel-head__title">캔버스</h2>
+            </div>
+            <div id="canvas-mode" class="studio-canvas-head__mode">오브젝트 배치 모드</div>
+          </div>
+
+          <div id="canvas" class="canvas" aria-label="Infrastructure canvas"></div>
+
+          <div id="drawer-backdrop" class="drawer-backdrop"></div>
+          <aside id="inspector-drawer" class="inspector-drawer">
+            <div class="inspector-drawer__header">
+              <div>
+                <div class="studio-panel-head__eyebrow">Inspector</div>
+                <h2 class="studio-panel-head__title">오브젝트 상세</h2>
+              </div>
+              <button id="drawer-close" type="button" class="studio-button studio-button--ghost studio-button--small">닫기</button>
+            </div>
+            <div id="detail-panel" class="detail-panel"></div>
+          </aside>
+
+          <div id="topology-backdrop" class="topology-backdrop"></div>
+          <section id="internal-topology" class="topology-overlay" aria-label="Internal topology overlay"></section>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
